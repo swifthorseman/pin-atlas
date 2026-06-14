@@ -782,3 +782,7 @@ ones is in `docs/adr/`.
     economics demand). (ADR-0009)
 13. **Frontend hosting** → Cloudflare Pages for the static V1 frontend; the
     backend host is left as a separate, later decision. (ADR-0010)
+14. **Client telemetry** → cookieless, consent-banner-free by design; two
+    specialised privacy-first tools (product analytics + error tracking);
+    cross-visit identity, journeys, session replay, and performance monitoring
+    out of scope. (ADR-0011)

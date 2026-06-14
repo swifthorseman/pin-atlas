@@ -419,6 +419,14 @@ frontend; §18 backend, none in V1.)
   otherwise the host's default subdomain, with the custom domain noted as a
   follow-up).
 
+#### Story V1.2-E2-S3 — Enable host analytics
+
+- Cloudflare Pages' built-in web analytics is enabled for the deployed site.
+- This is a dashboard/config action: no application code, no third-party script,
+  no consent banner (server-side, cookieless request analytics).
+- Answers the "is anyone using it" question at launch, independent of the in-app
+  telemetry layer (V1.4).
+
 ---
 
 ### Epic V1.2-E3 — Response headers
@@ -529,6 +537,71 @@ CI enforces a coverage threshold on the logic layer (`domain/`, `services/`),
 with map/UI glue explicitly excluded; a coverage regression in logic fails the
 build, and the exclusion list documents what is intentionally left to e2e. No
 product behaviour changes.
+
+---
+
+## V1.4 — Client telemetry (errors + product analytics)
+
+One epic. End state: the live site emits cookieless client-side error reports
+and basic product-usage analytics (failures in the wild are visible and chosen
+in-app events are measurable), with no consent banner. (ADR-0011.)
+
+**Why bundled:** error tracking and product analytics share one posture
+(cookieless, consent-free) and one integration concern (CSP). Deciding and
+wiring them together avoids duplicating that work. (ADR-0011.)
+
+**Why post-launch:** both only emit once real users exist; neither blocks
+launch. Host-level request analytics (V1.2-E2-S3) already covers launch-day
+traffic; this adds the in-app layer.
+
+**Scope (ADR-0011):** cookieless/consent-free by design: NO consent banner, NO
+persistent device identifier, NO cross-visit identity, NO per-user journeys, NO
+session replay, NO performance monitoring. Aggregate counts, sources, geography,
+and a small set of explicit custom events only.
+
+---
+
+### Epic V1.4-E1 — Cookieless telemetry
+
+**Goal / demo:** the deployed site reports a deliberately-triggered JS error to
+the error tracker, and a chosen in-app action shows up as an aggregate event in
+the analytics tool, with no consent banner shown.
+
+**Depends on:** V1.2 (a live deployed site to emit from; CSP to admit the tool
+origins). (ADR-0011.)
+
+#### Story V1.4-E1-S1 — Product analytics (cookieless)
+
+- A cookieless, privacy-first analytics tool (Plausible / Umami class; final
+  product an implementation choice) is integrated client-side.
+- No cookie or persistent device identifier is set; no consent banner is shown.
+- Aggregate pageviews are recorded (so shared `?places=…` URLs surface as
+  traffic), with referrer and country-level geography available.
+- A small set of explicit custom events is emitted for core actions (e.g. place
+  added, share/copy clicked, clear all). The event list lives in config, not
+  scattered inline.
+- The tool's origin(s) are added to the deploy CSP (V1.2 headers) so the
+  script/beacon is not blocked.
+
+#### Story V1.4-E1-S2 — Error tracking (no PII/cookies)
+
+- A Sentry-class error tracker (hosted Sentry or self-hostable GlitchTip; final
+  product an implementation choice) is integrated client-side, configured
+  WITHOUT PII or cookies.
+- Uncaught exceptions report with stack trace and browser/OS/device context; no
+  user identifier is attached.
+- A deliberately-thrown test error appears in the tracker, confirming the
+  pipeline; the test trigger is then removed.
+- The tracker's origin(s) are added to the deploy CSP (V1.2 headers).
+
+---
+
+### V1.4 Definition of Done
+
+The live site emits cookieless product analytics (aggregate pageviews + chosen
+custom events) and PII-free error reports (exceptions with stack traces), with
+no consent banner and no persistent identifier; both tool origins are admitted
+in the CSP. No product behaviour changes for the user.
 
 ---
 
