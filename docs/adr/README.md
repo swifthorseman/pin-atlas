@@ -18,6 +18,7 @@ here.
 | [0008](0008-alias-languages-official-plus-english.md) | Curated alias languages: country official languages plus English | Accepted |
 | [0009](0009-basemap-provider-maptiler.md) | Basemap provider: MapTiler free tier, with a documented upgrade path | Accepted |
 | [0010](0010-hosting-cloudflare-pages.md) | Frontend hosting: Cloudflare Pages | Accepted |
+| [0011](0011-client-telemetry-cookieless.md) | Client telemetry: cookieless, consent-banner-free | Accepted |
 
 ## Template
 
