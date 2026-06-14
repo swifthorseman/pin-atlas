@@ -348,8 +348,8 @@ realises the product's core differentiator (a shareable URL, no account; spec
 §1), which is theoretical until the app is actually public.
 
 **Why before V1.5:** the shareable-URL property is the wedge; deploying makes it
-real, and the planned blog post needs a live link. Coverage views (V1.5)
-elaborate a product that should first exist in public.
+real. Coverage views (V1.5) elaborate a product that should first exist in
+public.
 
 **Scope discipline (YAGNI):** this milestone makes the existing V1 app public
 and nothing more. No new product features. No speculative security hardening
@@ -486,9 +486,8 @@ codebase grows.
 
 **Why a point release, sequenced after V1.2:** it is CI hygiene, independent of
 deployment and of any product feature; it does not block the public launch, but
-it is cheap and makes the repo demonstrably disciplined. Best done once the site
-is live (after V1.2) and before driving readers to the repo via the planned blog
-post.
+it is cheap and guards the logic layer against silent coverage regressions as
+the code grows. Best done once the visible product is shipped (after V1.2).
 
 **Scope discipline (YAGNI / INVEST):** gate the layer where logic and bugs
 actually live (`domain/`, `services/`); do NOT gate map/UI glue, which is
