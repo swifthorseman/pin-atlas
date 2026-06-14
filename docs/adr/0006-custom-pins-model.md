@@ -1,4 +1,4 @@
-# ADR-0006: Custom pins — coordinate + optional label, no canonical ID
+# ADR-0006: Custom pins (coordinate + optional label, no canonical ID)
 
 - Status: Accepted
 - Date: 2026-06-06
@@ -7,12 +7,12 @@
 
 Curated places (ADR-0002) cover durable, widely-meaningful locations. But users
 will want to pin things not in the dataset: restaurants, hotels, a friend's
-house, an unnamed viewpoint. Many of these are real, named places — yet they are
+house, an unnamed viewpoint. Many of these are real, named places—yet they are
 ephemeral (a restaurant closes or rebrands) and personal. Forcing them through
 the canonical-ID scheme would be wrong: a canonical ID promises "this specific
 known entity, forever," which an ephemeral venue cannot honour, and a shared
-canonical name would have to be either updated or frozen for everyone — wrong
-for someone either way.
+canonical name would have to be either updated or frozen for everyone—wrong for
+someone either way.
 
 ## Decision
 
@@ -37,14 +37,14 @@ everything else is a custom pin.
 ## Consequences
 
 - Custom-pin labels are the single, deliberate exception to "no display text in
-  URL state" — tolerable because the label annotates identity rather than
+  URL state"—tolerable because the label annotates identity rather than
   constituting it.
 - Label handling is load-bearing, not edge-case: real labels are proper nouns
   with spaces, accents, apostrophes, ampersands. Enforce a length cap,
   URL-encode labels, and ensure separator characters (`,` `;`) inside labels
   cannot break parsing. Design this encoding correctly the first time.
 - Custom pins carry no admin metadata, so determining their country/region
-  requires the polygon mechanism (ADR-0004) — they drag in boundary geometry
+  requires the polygon mechanism (ADR-0004)—they drag in boundary geometry
   earlier than a curated-only plan would.
 - Custom pins (label-heavy, potentially numerous) are the first feature to push
   URL length toward the stored-state migration (ADR-0005).

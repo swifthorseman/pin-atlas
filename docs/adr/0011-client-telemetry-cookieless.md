@@ -1,4 +1,4 @@
-# ADR-0011: Client telemetry — cookieless, consent-banner-free
+# ADR-0011: Client telemetry (cookieless, consent-banner-free)
 
 - Status: Accepted
 - Date: 2026-06-14

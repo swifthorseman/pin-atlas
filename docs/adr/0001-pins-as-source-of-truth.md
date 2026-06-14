@@ -34,5 +34,5 @@ visited in the core workflow.
 - The data model stays clean: one source of truth, everything else computed.
 - Validated externally: at least one existing product uses the same
   derived-coverage model, confirming the approach.
-- The user cannot mark a country "visited" without a concrete place in it — an
+- The user cannot mark a country "visited" without a concrete place in it—an
   intentional constraint, not a bug.

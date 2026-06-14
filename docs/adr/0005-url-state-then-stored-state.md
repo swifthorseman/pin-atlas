@@ -20,7 +20,7 @@ coordinates/labels). The application consumes a `MapState` object via a
 neither knows nor cares where the `MapState` came from. Dates and notes are
 **not** carried in V1 URL state; they are deferred to trips/accounts. When URLs
 grow too long, introduce stored maps addressed by an opaque short-link ID
-(`/m/abc123`) that resolves to a stored `MapState` — the same parse/consume
+(`/m/abc123`) that resolves to a stored `MapState`—the same parse/consume
 boundary, just a different source.
 
 ## Alternatives considered

@@ -1,4 +1,4 @@
-# ADR-0010: Frontend hosting — Cloudflare Pages
+# ADR-0010: Frontend hosting (Cloudflare Pages)
 
 - Status: Accepted
 - Date: 2026-06-13
