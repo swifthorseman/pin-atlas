@@ -40,7 +40,7 @@ Both are acceptable here: the use is non-commercial and the logo is small
 attribution.
 
 A two-trigger upgrade path is recorded as part of this decision (see
-Consequences). Self-hosting is explicitly *not* chosen now and is deferred to a
+Consequences). Self-hosting is explicitly _not_ chosen now and is deferred to a
 later, traffic-driven decision.
 
 ## Alternatives considered
@@ -59,7 +59,7 @@ later, traffic-driven decision.
   **for now** only because it is infrastructure to own and maintain (an R2
   bucket, a Worker, a tiles file that ages with OSM): a liability if the project
   is abandoned, and insurance against a spike that may never come. Retained as
-  the designated next step *if* traffic ever makes the paid tier's per-use cost
+  the designated next step _if_ traffic ever makes the paid tier's per-use cost
   unattractive.
 - **Start directly on a paid MapTiler tier (Flex, $25/mo).** Removes the free
   tier's non-commercial limit, logo, and quota ceiling immediately. Unjustified

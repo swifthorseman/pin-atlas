@@ -14,7 +14,7 @@ we serve. So the hosting problem for V1 is narrowly "serve static assets from a
 CDN," nothing more.
 
 A backend does appear later (V3+: short links, stored maps, GPX storage;
-ADR-0005), which raises the question of whether to pick a host *now* that
+ADR-0005), which raises the question of whether to pick a host _now_ that
 pre-positions that backend. But the state-source boundary (ADR-0005) means the
 frontend reaches any future backend over plain HTTP and does not care where it
 runs. The frontend host and the backend host are therefore **separable
@@ -46,10 +46,10 @@ Consequences).
   that does nothing a CDN doesn't do better. Rejected for V1. Note this verdict
   is workload-specific and **reverses once a real backend exists**: a container
   running a server is exactly Railway's right shape, so Railway is a legitimate
-  *backend* option later (see Consequences).
+  _backend_ option later (see Consequences).
 - **AWS S3 + CloudFront.** Static-on-CDN, never needs migrating, and AWS would
   host a future backend too. But it is the most setup for the least V1 benefit
-  (bucket policy, OAC, ACM cert, cache invalidation), and for *our* future
+  (bucket policy, OAC, ACM cert, cache invalidation), and for _our_ future
   backend, small, edge-shaped KV/object lookups (short links, stored maps), AWS
   is more glue (Lambda + API Gateway + DynamoDB + CloudFront origin routing)
   than the equivalent on Cloudflare, with S3 egress fees where R2 has none. It

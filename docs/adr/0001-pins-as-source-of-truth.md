@@ -6,7 +6,7 @@
 ## Context
 
 A travel map can be built two ways: let users mark countries/regions as visited
-directly (a checklist), or let users record concrete places/routes and *derive*
+directly (a checklist), or let users record concrete places/routes and _derive_
 larger coverage from them. The product is a record of travel history, not a
 checklist, and we want a single source of truth that scales from a pin up to a
 continent without the user maintaining two parallel records.
@@ -22,7 +22,7 @@ visited in the core workflow.
 
 - **Manual country/region checklist.** Familiar (many "visited countries" apps
   do this) and trivial to implement, but it creates a second source of truth
-  that can disagree with the pins, and it does not capture *where* in a country
+  that can disagree with the pins, and it does not capture _where_ in a country
   someone went. Rejected as the core model (a derived count can still be shown).
 - **Hybrid (pins + manual overrides).** Adds the disagreement problem back in.
   Rejected for V1; could be revisited only with a clear precedence rule.

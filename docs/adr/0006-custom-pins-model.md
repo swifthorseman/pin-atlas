@@ -23,7 +23,7 @@ different labels are the same point with different notes. Custom pins are
 carried in the URL as coordinates (and encoded labels), not via the ID scheme.
 
 The dividing line between curated and custom: a place earns a curated ID if it
-is durable and plausibly meaningful to many users as the *same* entity;
+is durable and plausibly meaningful to many users as the _same_ entity;
 everything else is a custom pin.
 
 ## Alternatives considered

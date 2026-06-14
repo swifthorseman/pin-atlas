@@ -90,8 +90,8 @@ the correct curated place, shown in a results list. No map interaction yet.
   `Almenhubel`→`Allmendhubel`).
 - Multi-name places resolve to one ID (`Luzern`/`Lucerne`; `Murten`/`Morat`;
   `Geneva`/`Genève`/`Genf`/`Ginevra`).
-- Results show enough context to disambiguate
-  (e.g. `Mürren — Bern, Switzerland`).
+- Results show enough context to disambiguate (e.g.
+  `Mürren — Bern, Switzerland`).
 - Similar names are not confused (`Grindlewald` may suggest `Grindelwald`, never
   `Gimmelwald`).
 
@@ -317,8 +317,8 @@ clipboard):
 - **Clear all:** with places selected, clear all; assert the sidebar is empty
   and the URL has no `places` param.
 - **Copy URL:** with places selected, click copy; assert the clipboard contains
-  the expected `?places=…` URL. *(Grant clipboard permission in the Playwright
-  context.)*
+  the expected `?places=…` URL. _(Grant clipboard permission in the Playwright
+  context.)_
 - **Reconstruct from URL:** load a cold URL containing `?places=…`; assert the
   corresponding markers and sidebar entries appear.
 
@@ -386,8 +386,8 @@ spec §17 Map UX.)
 #### Story V1.2-E1-S2: Domain-restrict the key
 
 - The MapTiler key is restricted in the MapTiler dashboard to the deployment
-  origin(s) plus localhost for dev. *(Dashboard action; verified manually, not a
-  code change.)*
+  origin(s) plus localhost for dev. _(Dashboard action; verified manually, not a
+  code change.)_
 - A short README note (or a comment by the env var in `.env.example`) records
   that the client-side key is public by design and must stay domain-restricted.
 
@@ -453,8 +453,8 @@ hardening headers. Nothing speculative.
 
 #### Story V1.2-E3-S2: Baseline hardening headers
 
-- `X-Content-Type-Options: nosniff` and `Referrer-Policy:
-  strict-origin-when-cross-origin` are served.
+- `X-Content-Type-Options: nosniff` and
+  `Referrer-Policy: strict-origin-when-cross-origin` are served.
 - Headers are verified present on the deployed site (documented check, e.g.
   response inspection).
 
@@ -523,8 +523,8 @@ Independent of V1.2; may be done any time after it.
   the bar to pass; if current logic coverage is high, set it at or just below
   the current figure, not 100%).
 - A deliberate removal of a logic-layer test (or addition of an untested logic
-  branch) causes CI to fail; reverting it makes CI pass. *(Demonstrates the gate
-  works.)*
+  branch) causes CI to fail; reverting it makes CI pass. _(Demonstrates the gate
+  works.)_
 - Config values (threshold number, include/exclude globs) live in the vitest/CI
   config, not hardcoded ad hoc.
 
@@ -647,12 +647,12 @@ Large geometry stays out of the URL (ADR-0005). Starts local-only.
 - **V3-E2 (GPX simplification + distance):** simplify large tracks; compute
   distance if absent.
 - **V3-E3 (Shareable uploaded routes, Option B):** backend stores simplified
-  geometry, returns an ID; URL references `&uploadedRoutes=rt_...`. *(First
-  backend work; language decision per spec §18 deferred to here.)*
+  geometry, returns an ID; URL references `&uploadedRoutes=rt_...`. _(First
+  backend work; language decision per spec §18 deferred to here.)_
 - **V3-E4 (Custom pins):** coordinate + optional label in URL; polygon coverage
-  for custom pins; label encoding/length handling (ADR-0006). *(Placed here
+  for custom pins; label encoding/length handling (ADR-0006). _(Placed here
   because custom pins drag in the polygon mechanism and push URL length toward
-  stored state.)*
+  stored state.)_
 
 ---
 

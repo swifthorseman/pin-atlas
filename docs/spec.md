@@ -92,7 +92,7 @@ There are two kinds of place:
 - **Curated place**: a durable, hand-authored entry in the dataset, with a
   stable opaque ID, shared identically by all users. Cities, towns, mountain
   stations, scenic landmarks. See ADR-0002.
-- **Custom pin**: a user-dropped coordinate that is *not* in the dataset, with
+- **Custom pin**: a user-dropped coordinate that is _not_ in the dataset, with
   an optional user label. Identity is the coordinate; the label is personal
   annotation, not identity. Restaurants, hotels, a friend's house, an unnamed
   viewpoint. See ADR-0006.

@@ -67,9 +67,9 @@ markdownlint rule enforces the dash part (in the pre-commit hook and CI).
 
 - **Em dash:** only for a parenthetical or appositive break inside a sentence,
   always closed with no surrounding spaces (`word—word`, never `word — word`).
-- **Colon:** for a label or definition. Headings (`## V1.1: Name`) and
-  "term: description" lists take a colon, not a dash.
+- **Colon:** for a label or definition. Headings (`## V1.1: Name`) and "term:
+  description" lists take a colon, not a dash.
 - **Colon already present?** Do not add a second. Put the value in parentheses
   (`# ADR-0010: Frontend hosting (Cloudflare Pages)`) or use a closed em dash.
-- A spaced em dash is never correct in prose. Sample or UI output that must
-  show one belongs in a code span or code fence, where the rule does not apply.
+- A spaced em dash is never correct in prose. Sample or UI output that must show
+  one belongs in a code span or code fence, where the rule does not apply.

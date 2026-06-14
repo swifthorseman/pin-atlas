@@ -15,7 +15,7 @@ state in the URL).
 ## Documentation
 
 - [`docs/spec.md`](docs/spec.md): what the product is and does.
-- [`docs/adr/`](docs/adr/): architecture decision records (the *why* behind the
+- [`docs/adr/`](docs/adr/): architecture decision records (the _why_ behind the
   technical choices).
 - [`docs/backlog.md`](docs/backlog.md): the work breakdown (epics → stories).
 

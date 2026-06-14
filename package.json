@@ -8,13 +8,15 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "lint:md": "markdownlint-cli2",
+    "format:md": "prettier --write \"**/*.md\"",
+    "format:md:check": "prettier --check \"**/*.md\"",
     "preview": "vite preview",
     "test": "vitest",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint --fix",
-    "*.md": "markdownlint-cli2 --fix"
+    "*.md": ["prettier --write", "markdownlint-cli2 --fix"]
   },
   "dependencies": {
     "maplibre-gl": "^5.24.0",
@@ -35,6 +37,7 @@
     "jsdom": "^29.1.1",
     "lint-staged": "^17.0.7",
     "markdownlint-cli2": "^0.22.1",
+    "prettier": "^3.8.4",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",
