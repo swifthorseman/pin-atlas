@@ -6,8 +6,8 @@
 ## Context
 
 V1 must be deployed to a public URL to realise the product's core differentiator
-(a shareable, account-free map; spec §1) and to support a planned blog post,
-which needs a live link. V1 is a **static single-page app**: HTML/JS/CSS plus
+(a shareable, account-free map; spec §1), which is only theoretical until the
+app is actually public. V1 is a **static single-page app**: HTML/JS/CSS plus
 bundled JSON datasets, with all shareable state in the URL and **no backend**
 (ADR-0003, ADR-0005). The basemap is a hosted provider (ADR-0009), not something
 we serve. So the hosting problem for V1 is narrowly "serve static assets from a

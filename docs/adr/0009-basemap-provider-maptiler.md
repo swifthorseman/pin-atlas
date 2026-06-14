@@ -17,11 +17,11 @@ or labelling at the local zoom levels where this product actually operates (spec
 demo infrastructure and showing almost no map exactly where the product needs
 it.
 
-This is a hobby/portfolio project. The realistic outcomes are "modest traffic
-indefinitely" or "abandoned," with an outside chance of a traffic spike if a
-blog post or social share lands (more likely once coverage expands beyond
-Switzerland). The decision must serve the common case (little to maintain, no
-recurring cost) without foreclosing the spike case.
+This is a personal hobby project. The realistic outcomes are "modest traffic
+indefinitely" or "abandoned," with an outside chance of a traffic spike if it is
+shared more widely (more likely once coverage expands beyond Switzerland). The
+decision must serve the common case (little to maintain, no recurring cost)
+without foreclosing the spike case.
 
 Crucially, the basemap source is a **configuration value** (a style URL and key
 in `src/config.ts`), not an architectural commitment. Switching providers later
@@ -36,8 +36,8 @@ client-side (public by nature) and MUST be domain-restricted in the MapTiler
 dashboard.
 
 The free tier is **non-commercial** and renders a **MapTiler logo** on the map.
-Both are acceptable for a personal portfolio piece: the use is non-commercial
-and the logo is small attribution.
+Both are acceptable here: the use is non-commercial and the logo is small
+attribution.
 
 A two-trigger upgrade path is recorded as part of this decision (see
 Consequences). Self-hosting is explicitly *not* chosen now and is deferred to a
