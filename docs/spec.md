@@ -1,4 +1,4 @@
-# Pin Atlas — Product Specification
+# Pin Atlas: Product Specification
 
 > **Status:** Living document. Describes what the product is and does. Rationale
 > for hard-to-reverse technical decisions lives in `docs/adr/`. Product name:
@@ -43,7 +43,7 @@ start. See ADR-0001 (pins as source of truth).
 
 ### Differentiator
 
-Pin Atlas is a **web app whose primary artifact is a shareable URL** — a map you
+Pin Atlas is a **web app whose primary artifact is a shareable URL**—a map you
 can hand to anyone with no account and no sign-up. This is the deliberate wedge
 against the crowded field of account-based, social, mobile-native "travel map"
 apps. URL-shareable-without-accounts is the property to protect. See ADR-0005.
@@ -89,10 +89,10 @@ For V1, all of these are treated as:
 
 There are two kinds of place:
 
-- **Curated place** — a durable, hand-authored entry in the dataset, with a
+- **Curated place**: a durable, hand-authored entry in the dataset, with a
   stable opaque ID, shared identically by all users. Cities, towns, mountain
   stations, scenic landmarks. See ADR-0002.
-- **Custom pin** — a user-dropped coordinate that is *not* in the dataset, with
+- **Custom pin**: a user-dropped coordinate that is *not* in the dataset, with
   an optional user label. Identity is the coordinate; the label is personal
   annotation, not identity. Restaurants, hotels, a friend's house, an unnamed
   viewpoint. See ADR-0006.
@@ -150,7 +150,7 @@ The same underlying data is visualised differently depending on zoom level.
 
 ---
 
-## 5. V1 Scope — Shareable Pin Map
+## 5. V1 Scope: Shareable Pin Map
 
 V1 is deliberately simple.
 
@@ -160,8 +160,8 @@ A user can search for places, add pins, and share the resulting map by URL.
 
 ### V1 Features
 
-- Display a world map (initial viewport clipped to the available dataset — see
-  §17 and ADR-0007).
+- Display a world map (initial viewport clipped to the available dataset—see §17
+  and ADR-0007).
 - Search for places.
 - Add/remove selected places.
 - Show selected places as pins.
@@ -188,8 +188,8 @@ Stable opaque IDs only:
 ```
 
 Do **not** use display names or slugs as production state
-(`/?places=zermatt,murren,gimmelwald` is readable but wrong — identity must not
-be tied to spelling or language).
+(`/?places=zermatt,murren,gimmelwald` is readable but wrong—identity must not be
+tied to spelling or language).
 
 ### V1 Acceptance Criteria
 
@@ -207,7 +207,7 @@ be tied to spelling or language).
 
 ---
 
-## 6. V1.5 Scope — Derived Coverage and Zoom Behaviour
+## 6. V1.5 Scope: Derived Coverage and Zoom Behaviour
 
 Adds derived coverage views without changing the core user input model.
 
@@ -230,7 +230,7 @@ truth.
 
 V1/V1.5 coverage uses **metadata on curated places** (`countryCode`, `admin1`).
 Polygon containment is a separate mechanism introduced later for routes, GPX,
-and custom pins — not an upgrade of the same path. See ADR-0004.
+and custom pins—not an upgrade of the same path. See ADR-0004.
 
 ### Important Rule
 
@@ -251,7 +251,7 @@ regions, or states.
 
 ---
 
-## 7. V2 Scope — Curated Routes
+## 7. V2 Scope: Curated Routes
 
 Adds predefined, shareable routes.
 
@@ -273,11 +273,11 @@ depend heavily on route categories early.
 - Route IDs encoded in the URL.
 - Shared URLs reconstruct selected places and routes.
 - Country/region coverage derivable from both places and routes (polygon
-  mechanism — ADR-0004).
+  mechanism—ADR-0004).
 
 ---
 
-## 8. V3 Scope — GPX Upload
+## 8. V3 Scope: GPX Upload
 
 Adds uploaded GPS routes (Strava, Garmin, Komoot, Apple Fitness exports, other
 GPX tools).
@@ -288,12 +288,12 @@ Small state goes in the URL. Large geometry does not.
 
 ### GPX Modes
 
-- **Option A — Local-only display:** parse and display locally, no sharing, no
+- **Option A (Local-only display):** parse and display locally, no sharing, no
   backend. Simplest first implementation.
-- **Option B — Shareable uploaded routes:** backend stores simplified geometry,
+- **Option B (Shareable uploaded routes):** backend stores simplified geometry,
   returns a route ID; shared URL references it.
   `/?places=ch:place:2660646&uploadedRoutes=rt_abc123`
-- **Option C — Account-based library:** rename/delete/group/reuse routes,
+- **Option C (Account-based library):** rename/delete/group/reuse routes,
   public/private. Not required early.
 
 GPX upload starts local-only (Option A) before shareable storage. See §22.
@@ -307,7 +307,7 @@ GPX upload starts local-only (Option A) before shareable storage. See §22.
 
 ---
 
-## 9. V4 Scope — Trips and Timeline
+## 9. V4 Scope: Trips and Timeline
 
 Trips are optional groupings of places and routes.
 
@@ -482,8 +482,8 @@ The URL is shareable application state.
 - Custom-pin labels are free text: URL-encode them, enforce a length cap, and
   ensure separator characters (`,` `;`) inside labels are encoded so they cannot
   break parsing.
-- When URLs become too long — custom pins with labels are the first feature to
-  push this — migrate to stored maps + short links rather than growing the query
+- When URLs become too long—custom pins with labels are the first feature to
+  push this—migrate to stored maps + short links rather than growing the query
   string. See ADR-0005.
 
 Examples:
@@ -583,14 +583,14 @@ generic names: `MapView`, `PlaceSearch`, `Place`, `CoverageLayer`.
 
 Use curated static place datasets: better quality, predictable search, easier
 aliases, less noise, faster MVP. For Switzerland include major cities, tourist
-towns, mountain villages, railway destinations, scenic places — places likely to
+towns, mountain villages, railway destinations, scenic places—places likely to
 matter to travellers.
 
 ### Later
 
 Consider integrating external sources: OpenStreetMap/Nominatim, GeoNames,
 Wikidata, Natural Earth (country boundaries), official regional boundary
-datasets. Do not rely blindly on open search early — OSM returns shops, hotels,
+datasets. Do not rely blindly on open search early—OSM returns shops, hotels,
 bus stops, and duplicates unless filtered carefully. OSM IDs are not used as
 canonical identity (they are not stable); see ADR-0002.
 
@@ -647,7 +647,7 @@ places.
 
 ### Coverage Behaviour
 
-Country/region colouring is a derived summary — visually secondary to pins when
+Country/region colouring is a derived summary—visually secondary to pins when
 zoomed in, more prominent when zoomed out.
 
 ---

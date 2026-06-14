@@ -1,4 +1,4 @@
-# ADR-0007: Initial view — clip to dataset, not an empty world map
+# ADR-0007: Initial view (clip to dataset, not an empty world map)
 
 - Status: Accepted
 - Date: 2026-06-06
@@ -28,7 +28,7 @@ rather than presenting a full world map with no coverage outside Switzerland.
 - Cheap: still renders a world basemap but constrains the viewport; needs only
   the Switzerland outline already required for canton coverage, **not** a
   worldwide boundary set. So it does not pull in the boundary data that the
-  full-world option would let us defer — it costs a bounds configuration.
+  full-world option would let us defer—it costs a bounds configuration.
 - Also settles the "open globally or fit to dataset" question: open fitted to
   the available dataset.
 - As more country datasets are added, the clip expands to the union of available

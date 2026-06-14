@@ -1,4 +1,4 @@
-# ADR-0003: Map engine — MapLibre GL
+# ADR-0003: Map engine (MapLibre GL)
 
 - Status: Accepted
 - Date: 2026-06-06
@@ -21,7 +21,7 @@ React + TypeScript as the app framework.
 - **Leaflet.** Raster-tile, DOM-marker based; wonderfully simple for V1 pins and
   three-line raster basemaps. But data-driven polygon styling, large-scale
   clustering, and vector rendering are awkward bolt-ons that strain as data
-  grows — i.e. it is weakest exactly where the roadmap is heaviest. Choosing it
+  grows—i.e. it is weakest exactly where the roadmap is heaviest. Choosing it
   would optimise for the one phase we spend least time in and fight every phase
   after. Rejected, except as a choice if V1 were a throwaway prototype (it is
   not).

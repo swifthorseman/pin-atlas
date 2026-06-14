@@ -1,4 +1,4 @@
-# ADR-0002: Canonical place IDs — internal, GeoNames-mirrored, Wikidata cross-ref
+# ADR-0002: Canonical place IDs (internal, GeoNames-mirrored, Wikidata cross-ref)
 
 - Status: Accepted
 - Date: 2026-06-06
@@ -6,7 +6,7 @@
 ## Context
 
 IDs appear in URLs that will exist "in the wild" and must remain stable
-indefinitely — they cannot be cheaply changed once shared. They must be opaque
+indefinitely—they cannot be cheaply changed once shared. They must be opaque
 (never display names, so identity does not depend on spelling, accents, or
 language). We must commit to where the canonical ID comes from before building.
 A complication: the product deliberately flattens cities, towns, mountain
@@ -24,9 +24,9 @@ Canonical IDs are **internal and owned by the project**, of the form
 - For features GeoNames lacks, `<n>` is minted internally in a reserved range
   (e.g. >= 900000000) with no upstream dependency. The `Place` record carries
   optional `geonames?: number` and `wikidata?: string` cross-reference fields
-  used only for enrichment — **never as identity**. The ID is treated as an
-  opaque string; nothing parses the numeric part for arithmetic, so integer
-  width is irrelevant.
+  used only for enrichment—**never as identity**. The ID is treated as an opaque
+  string; nothing parses the numeric part for arithmetic, so integer width is
+  irrelevant.
 
 ## Alternatives considered
 

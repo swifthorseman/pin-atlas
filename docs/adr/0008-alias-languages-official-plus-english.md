@@ -1,4 +1,4 @@
-# ADR-0008: Curated alias languages — country official languages plus English
+# ADR-0008: Curated alias languages (country official languages plus English)
 
 - Status: Accepted
 - Date: 2026-06-13

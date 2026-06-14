@@ -1,4 +1,4 @@
-# ADR-0009: Basemap provider — MapTiler free tier, with a documented upgrade path
+# ADR-0009: Basemap provider (MapTiler free tier, with a documented upgrade path)
 
 - Status: Accepted
 - Date: 2026-06-13
