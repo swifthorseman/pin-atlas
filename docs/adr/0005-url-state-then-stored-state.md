@@ -5,7 +5,7 @@
 
 ## Context
 
-The product's differentiator is a shareable, account-free map: the URL *is* the
+The product's differentiator is a shareable, account-free map: the URL _is_ the
 artifact. URL state is perfect for small, self-contained, anonymous snapshots,
 but query strings have practical length limits. Custom pins with free-text
 labels (ADR-0006) are the first feature that will push URLs past comfortable

@@ -44,6 +44,10 @@ jobs:
       - name: Lint markdown
         run: npm run lint:md
 
+      # Verify markdown prose wrapping and formatting via Prettier (no writes).
+      - name: Check markdown formatting
+        run: npm run format:md:check
+
       # Production build must succeed.
       - name: Build
         run: npm run build
