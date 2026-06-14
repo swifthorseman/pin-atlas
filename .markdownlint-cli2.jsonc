@@ -10,8 +10,10 @@
     },
     "MD024": {
       "siblings_only": true
-    }
+    },
+    "no-spaced-em-dash": true
   },
+  "customRules": ["./tools/markdownlint/no-spaced-em-dash.cjs"],
   "globs": ["**/*.md"],
   "ignores": ["node_modules", "dist", "**/node_modules", ".claude"]
 }
