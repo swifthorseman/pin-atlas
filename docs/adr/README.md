@@ -19,6 +19,7 @@ here.
 | [0009](0009-basemap-provider-maptiler.md)             | Basemap provider: MapTiler free tier, with a documented upgrade path | Accepted |
 | [0010](0010-hosting-cloudflare-pages.md)              | Frontend hosting: Cloudflare Pages                                   | Accepted |
 | [0011](0011-client-telemetry-cookieless.md)           | Client telemetry: cookieless, consent-banner-free                    | Accepted |
+| [0012](0012-automated-test-strategy.md)               | Automated test strategy                                              | Accepted |
 
 ## Template
 
