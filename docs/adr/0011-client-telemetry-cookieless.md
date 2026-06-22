@@ -76,8 +76,8 @@ performance monitoring.
   B". Returning-visitor figures are approximate at best. Accepted; individual
   identity is explicitly out of scope for now.
 - Any tool's domain(s) must be admitted in the deploy **CSP** (ADR-0009 / the
-  V1.2 headers work); adding telemetry means updating the CSP, not just app
-  code.
+  deploy-time headers configuration); adding telemetry means updating the CSP,
+  not just app code.
 - Both tools only emit once **real users exist**, so this work is
   **post-launch**: it sequences after the public deploy, not before it. Host
   analytics covers the launch-day traffic question in the meantime.
